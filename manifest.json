@@ -1,0 +1,15 @@
+{
+  "name": "Project Store",
+  "short_name": "ProjectStore",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F8F9FA",
+  "theme_color": "#FF6B00",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
