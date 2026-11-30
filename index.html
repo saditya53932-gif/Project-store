@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#FF6B00">
+<title>Project Store — DIY Electronics, Kits & Custom Projects</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root {
+    --bg: #F8F9FA;
+    --card: #FFFFFF;
+    --primary: #FF6B00;
+    --primary-dark: #E05A00;
+    --dark: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --success: #16A34A;
+    --danger: #DC2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--dark); padding-bottom: 76px; }
+  header {
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 12px 16px; position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo-box {
+    width: 38px; height: 38px; border-radius: 10px; background: var(--primary);
+    color: #fff; font-weight: 800; font-size: 16px; display: grid; place-items: center;
+  }
+  .brand h1 { font-size: 18px; font-weight: 800; color: var(--dark); line-height: 1.1; }
+  .brand small { font-size: 11px; color: var(--muted); display: block; }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    background: #FFF3EB; color: var(--primary); border: 1px solid #FFD8BF;
+    padding: 7px 11px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; position: relative;
+  }
+  .badge-dot {
+    position: absolute; top: -4px; right: -4px; width: 10px; height: 10px;
+    background: var(--danger); border-radius: 50%; display: none;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .hero {
+    background: linear-gradient(135deg, #FF6B00, #FF8E3C); color: #fff;
+    border-radius: 16px; padding: 18px; margin-bottom: 14px;
+  }
+  .hero h2 { font-size: 20px; margin-bottom: 6px; }
+  .hero p { font-size: 13px; opacity: 0.95; margin-bottom: 12px; }
+  .btn {
+    background: var(--primary); color: #fff; border: none; padding: 11px 16px;
+    border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; width: 100%;
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-dark { background: var(--dark); color: #fff; }
+  .btn-outline { background: #fff; color: var(--dark); border: 1px solid var(--border); }
+  .btn-green { background: var(--success); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 12px; width: auto; }
+  .sub-tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sub-tab {
+    padding: 7px 14px; border-radius: 20px; background: #fff; border: 1px solid var(--border);
+    font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap;
+  }
+  .sub-tab.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 14px; margin-top: 6px; margin-bottom: 10px; background: #fff;
+  }
+  label { font-size: 12px; font-weight: 700; color: var(--dark); }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media(max-width:420px){ .grid { grid-template-columns: 1fr; } }
+  .item-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .item-img {
+    width: 100%; height: 130px; object-fit: cover; border-radius: 8px;
+    background: #FFF3EB; display: grid; place-items: center; color: var(--primary); font-weight: 700; margin-bottom: 8px;
+  }
+  .price { font-size: 16px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+  .tag {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px;
+    background: #FFF3EB; color: var(--primary); font-weight: 700;
+  }
+  .tag-red { background: #FEE2E2; color: var(--danger); }
+  .tag-green { background: #DCFCE7; color: var(--success); }
+  nav.bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+    border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+    padding: 8px 0; z-index: 60;
+  }
+  .nav-item {
+    border: none; background: none; color: var(--muted); font-size: 11px;
+    font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+  }
+  .nav-item.active { color: var(--primary); }
+  .nav-item span.ico { font-size: 19px; }
+  .hidden { display: none !important; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 100;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .modal-box {
+    background: #fff; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+    border-radius: 20px 20px 0 0; padding: 18px;
+  }
+  .chat-box {
+    height: 280px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px; background: #F8F9FA; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .msg { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.4; }
+  .msg.user { align-self: flex-end; background: var(--primary); color: #fff; }
+  .msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--border); }
+  .policy-box {
+    background: #FFF7ED; border: 1px solid #FED7AA; padding: 10px; border-radius: 10px;
+    font-size: 12px; color: #7C2D12; margin: 10px 0; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo-box">PS</div>
+    <div>
+      <h1>Project Store</h1>
+      <small>Electronics, Kits & Custom Projects</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" onclick="openModal('notifModal')">🔔<span id="notifDot" class="badge-dot"></span></button>
+    <button class="icon-btn" onclick="openModal('cartModal')">🛒 <span id="cartCount">0</span></button>
+    <button id="authBtn" class="icon-btn" onclick="openModal('authModal')">Login</button>
+  </div>
+</header>
+
+<div class="container">
+  <section id="tab-home">
+    <div class="hero">
+      <h2>Project Store में स्वागत है! ⚡</h2>
+      <p>यहाँ आपको मिलेंगे Pre-Programmed Arduino प्रोजेक्ट्स, DIY Kits, असली इलेक्ट्रॉनिक्स पार्ट्स और Free Code & Connection गाइड।</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-dark btn-sm" onclick="switchTab('store')">🛒 Store देखें</button>
+        <button class="btn btn-outline btn-sm" onclick="switchTab('services'); openService('customProject')">🛠️ Custom Project बनवाएं</button>
+        <button id="installApkBtn" class="btn btn-outline btn-sm hidden" onclick="installApp()">📲 App Install करें</button>
+      </div>
+    </div>
+
+    <div id="ownerShortcut" class="card hidden" style="border-color:#FF6B00; background:#FFF7ED;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong style="color:#FF6B00;">👑 Owner Control Panel</strong>
+          <p style="font-size:12px; color:var(--muted);">स्टोर, ऑर्डर्स, कूपन (NAMMU001) और चैट्स संभालें</p>
+        </div>
+        <button class="btn btn-sm" onclick="switchTab('owner')">Open Panel</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px; margin-bottom:8px;">✨ हमारी खास सुविधाएँ</h3>
+      <div style="font-size:13px; color:var(--muted); line-height:1.7;">
+        ✅ <b>Pre-Programmed Arduino:</b> हर रेडी प्रोजेक्ट में कोड पहले से अपलोड + कनेक्शन पेपर साथ में।<br>
+        ✅ <b>24-Hour Cancel Window:</b> पेमेंट के 24 घंटे के अंदर पूरा रिफंड।<br>
+        ✅ <b>3-Day Replacement:</b> केवल डैमेज सामान पर Uncut Unboxing Video के साथ बदली।<br>
+        ✅ <b>Promo Code:</b> <code>NAMMU001</code> डालें और पाएं ₹10 की तुरंत छूट!
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="font-size:15px;">📦 मेरे ऑर्डर्स (My Orders)</h3>
+        <button class="btn btn-outline btn-sm" onclick="loadMyOrders()">Refresh</button>
+      </div>
+      <div id="myOrdersList"><p style="font-size:13px; color:var(--muted);">अपने ऑर्डर देखने के लिए Login करें।</p></div>
+    </div>
+  </section>
+
+  <section id="tab-store" class="hidden">
+    <div class="sub-tabs">
+      <button class="sub-tab active" id="sub-products" onclick="setStoreCat('products')">🔌 Products (खुले पार्ट्स)</button>
+      <button class="sub-tab" id="sub-kits" onclick="setStoreCat('kits')">🧰 Kits (किट्स)</button>
+      <button class="sub-tab" id="sub-projects" onclick="setStoreCat('projects')">🤖 Projects (रेडी प्रोजेक्ट्स)</button>
+    </div>
+    <input type="text" id="storeSearch" placeholder="🔍 सामान का नाम खोजें (जैसे Arduino, Ultrasonic, PCB)..." oninput="renderStore()">
+    <div id="storeGrid" class="grid"></div>
+  </section>
+
+  <section id="tab-services" class="hidden">
+    <div class="sub-tabs">
+      <button class="sub-tab active" id="srv-customProject" onclick="openService('customProject')">🛠️ Custom Project</button>
+      <button class="sub-tab" id="srv-customKit" onclick="openService('customKit')">📦 Custom Kit</button>
+      <button class="sub-tab" id="srv-chatOwner" onclick="openService('chatOwner')">💬 Chat with Owner</button>
+      <button class="sub-tab" id="srv-chatAI" onclick="openService('chatAI')">🤖 Chat with AI</button>
+                              
